@@ -4,6 +4,31 @@
 
 DataOps Nexus uses a layered data-processing model that separates ingestion, raw storage, transformation, validation, curated data, and operational metadata.
 
+## Current Implemented Data Flow
+
+```mermaid
+flowchart TD
+    Source[CSV / JSON File] --> API[FastAPI POST /ingest]
+    API --> Validation[File Validation]
+    Validation -->|Invalid| Error[HTTP 400 or 415]
+    Validation -->|Valid| Storage[Local Raw Storage]
+    Storage --> Metadata[(PostgreSQL)]
+    Metadata --> Dataset[Dataset Metadata]
+    Metadata --> Pipeline[Pipeline Metadata]
+    Metadata --> Run[Pipeline Run Metadata]
+    Metadata --> Response[HTTP 201 Created]
+```
+
+The current implementation validates uploaded CSV and JSON files,
+stores accepted files under `data/raw/`, and persists operational
+metadata in PostgreSQL.
+
+Dataset identifiers, storage locations, pipeline identifiers,
+execution status, and timestamps support operational traceability.
+
+Kafka, distributed processing, quarantine datasets, and curated
+medallion layers belong to future implementation phases.
+
 ## Planned Data Flow
 
 ```mermaid
