@@ -12,18 +12,29 @@
 - [x] Configure Pytest
 - [x] Add initial test
 - [x] Add GitHub Actions CI
-- [ ] Add README and architecture documentation
-- [ ] Open and review the first pull request
-- [ ] Merge the foundation into main
+- [x] Add README and architecture documentation
+- [x] Open and review the first pull request
+- [x] Merge the foundation into main
 
 ## Phase 2 — API and Metadata
 
-- [ ] Build FastAPI application
-- [ ] Add health endpoints
-- [ ] Add PostgreSQL
-- [ ] Create pipeline-run metadata model
-- [ ] Add file-ingestion endpoint
-- [ ] Add API tests
+- [x] Build FastAPI application
+- [x] Add health endpoints
+- [x] Add PostgreSQL
+- [x] Create pipeline-run metadata model
+- [x] Add file-ingestion endpoint
+- [x] Add API tests
+
+- [x] Implement CSV and JSON validation
+- [x] Implement local raw file storage
+- [x] Persist dataset and pipeline metadata
+- [x] Verify ingestion through Swagger UI
+- [x] Verify PostgreSQL metadata and raw storage
+- [x] Pass all 96 automated tests
+- [x] Update ingestion documentation
+- [ ] Open and review Issue #9 pull request
+- [ ] Pass pull request CI
+- [ ] Merge Issue #9 into main
 
 ## Phase 3 — Kafka Streaming
 

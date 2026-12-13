@@ -219,3 +219,6 @@ __marimo__/
 
 # Editor-specific settings
 .vscode/
+
+# Local raw ingestion data
+/data/raw/

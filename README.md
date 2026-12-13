@@ -11,8 +11,12 @@ DataOps Nexus is currently under active development.
 | Python project foundation | Implemented |
 | Automated code-quality checks | Implemented |
 | GitHub Actions CI | Implemented |
-| FastAPI ingestion service | Planned |
-| PostgreSQL metadata storage | Planned |
+| FastAPI ingestion service | Implemented |
+| CSV and JSON file validation | Implemented |
+| Local raw file storage | Implemented |
+| PostgreSQL metadata storage | Implemented |
+| Pipeline execution tracking | Implemented |
+| API and database integration tests | Implemented |
 | Apache Kafka event streaming | Planned |
 | PySpark data processing | Planned |
 | Bronze, Silver, and Gold layers | Planned |
@@ -70,6 +74,74 @@ DataOps Nexus then:
 9. Orchestrates workflows through Apache Airflow.
 10. Displays pipeline health through a Streamlit dashboard.
 11. Uses an AI assistant to explain failures and recommend corrective actions.
+
+
+## Implemented File Ingestion
+
+The current ingestion service supports:
+
+- CSV and JSON uploads through `POST /ingest`.
+- File validation before persistence.
+- Unique filenames and local raw storage under `data/raw/`.
+- Dataset, pipeline, and pipeline-run metadata in PostgreSQL.
+- Successful ingestion responses with metadata identifiers.
+- Rejection of unsupported, malformed, and empty files.
+
+### Run the API locally
+
+```bash
+uv sync
+docker compose up -d postgres
+uv run alembic upgrade head
+uv run uvicorn dataops_nexus.main:app --reload
+```
+
+Open Swagger UI at http://127.0.0.1:8000/docs.
+
+### API validation results
+
+| Scenario | HTTP status | Result |
+|---|---|---|
+| Valid CSV upload | 201 | Passed |
+| Valid JSON upload | 201 | Passed |
+| Unsupported file format | 415 | Passed |
+| Malformed JSON | 400 | Passed |
+| Empty file | 400 | Passed |
+
+### Automated verification
+
+```bash
+RUN_DB_INTEGRATION_TESTS=1 uv run pytest -o addopts="" -q
+uv run ruff check .
+uv run mypy src
+git diff --check
+```
+
+Local validation on December 13, 2026:
+
+- 96 automated tests passed, including database integration tests.
+- Ruff checks passed.
+- MyPy checks passed for 22 source files.
+- All five manually ingested datasets matched their raw storage paths.
+- Pipeline execution metadata was successfully persisted.
+- One non-blocking Starlette deprecation warning remains.
+
+### Implementation evidence
+
+- [Successful CSV ingestion](docs/images/backend/swagger-csv-ingestion-success.png)
+- [Successful JSON ingestion](docs/images/backend/swagger-json-ingestion-success.png)
+- [Unsupported file rejection](docs/images/backend/swagger-unsupported-file-415.png)
+- [Malformed JSON rejection](docs/images/backend/swagger-invalid-json-400.png)
+- [Empty file rejection](docs/images/backend/swagger-empty-file-400.png)
+- [Raw storage verification](docs/images/backend/raw-storage-verification.png)
+- [Final automated tests](docs/images/backend/ingestion-final-tests.png)
+
+### Current limitations
+
+- Storage currently uses the local filesystem.
+- Record-count tracking is not yet populated.
+- Kafka streaming and downstream processing remain planned.
+- Issue #9 is implemented locally and pending pull request review and merge.
 
 ## Planned Architecture
 
